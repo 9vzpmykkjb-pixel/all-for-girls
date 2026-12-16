@@ -1,1 +1,127 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#fdf6f7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>All for girls — your little world</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>All for girls</h1>
+    <p>your little world ✨</p>
+  </header>
+
+  <main class="app-content">
+    <!-- 1. ЗАМЕТКИ -->
+    <section id="tab-notes" class="tab-panel active">
+      <div class="card form-card">
+        <h2>Новая заметка</h2>
+        <input type="text" id="note-title" placeholder="Заголовок или настроение..." />
+        <textarea id="note-text" rows="3" placeholder="Запиши мысли, планы или список желаний..."></textarea>
+        <div class="color-picker">
+          <button type="button" class="color-dot active" data-color="#fff0f3" style="background:#fff0f3"></button>
+          <button type="button" class="color-dot" data-color="#fdf3e7" style="background:#fdf3e7"></button>
+          <button type="button" class="color-dot" data-color="#f3f0ff" style="background:#f3f0ff"></button>
+          <button type="button" class="color-dot" data-color="#eef9f1" style="background:#eef9f1"></button>
+        </div>
+        <button id="save-note-btn" class="primary-btn">Сохранить заметку</button>
+      </div>
+      <div id="notes-list" class="grid-list"></div>
+    </section>
+
+    <!-- 2. ВОСПОМИНАНИЯ -->
+    <section id="tab-memories" class="tab-panel">
+      <div class="card form-card">
+        <h2>Добавить воспоминание</h2>
+        <label class="file-label">
+          <span>📷 Выбрать фото из галереи</span>
+          <input type="file" id="memory-photo" accept="image/*" hidden />
+        </label>
+        <img id="memory-preview" class="preview-img hidden" alt="Превью" />
+        <input type="date" id="memory-date" />
+        <textarea id="memory-caption" rows="2" placeholder="Что особенного было в этот день?"></textarea>
+        <button id="save-memory-btn" class="primary-btn">Сохранить в альбом</button>
+      </div>
+      <div id="memories-list" class="memories-grid"></div>
+    </section>
+
+    <!-- 3. ГАРДЕРОБ И СТИЛИСТ -->
+    <section id="tab-wardrobe" class="tab-panel">
+      <div class="sub-tabs">
+        <button class="sub-tab active" data-sub="outfit-builder">✨ Собрать образ</button>
+        <button class="sub-tab" data-sub="my-clothes">👗 Мои вещи</button>
+      </div>
+
+      <!-- Конструктор образов -->
+      <div id="outfit-builder" class="sub-panel active">
+        <div class="card outfit-stage">
+          <h2>Конструктор образа</h2>
+          <div class="outfit-slot" id="slot-top">
+            <span class="slot-label">Верх</span>
+            <div class="slot-box" id="selected-top">Выбери вещь ниже</div>
+          </div>
+          <div class="outfit-slot" id="slot-bottom">
+            <span class="slot-label">Низ / Платье</span>
+            <div class="slot-box" id="selected-bottom">Выбери вещь ниже</div>
+          </div>
+          <div class="outfit-slot" id="slot-shoes">
+            <span class="slot-label">Обувь / Сумка</span>
+            <div class="slot-box" id="selected-shoes">Выбери вещь ниже</div>
+          </div>
+          <input type="text" id="outfit-name" placeholder="Название образа (например: На свидание)" />
+          <button id="save-outfit-btn" class="primary-btn">Сохранить образ</button>
+        </div>
+
+        <h3 class="section-title">Нажми на вещь, чтобы примерить:</h3>
+        <div id="wardrobe-picker" class="clothes-mini-grid"></div>
+
+        <h3 class="section-title">Сохранённые образы:</h3>
+        <div id="saved-outfits-list" class="outfits-list"></div>
+      </div>
+
+      <!-- Добавление одежды -->
+      <div id="my-clothes" class="sub-panel">
+        <div class="card form-card">
+          <h2>Добавить вещь в гардероб</h2>
+          <label class="file-label">
+            <span>👚 Загрузить фото вещи</span>
+            <input type="file" id="cloth-photo" accept="image/*" hidden />
+          </label>
+          <img id="cloth-preview" class="preview-img hidden" alt="Превью вещи" />
+          <select id="cloth-category">
+            <option value="top">Верх (топ, блуза, жакет)</option>
+            <option value="bottom">Низ (юбка, брюки, платье)</option>
+            <option value="shoes">Обувь / Аксессуары</option>
+          </select>
+          <input type="text" id="cloth-title" placeholder="Название (например: Белая юбка)" />
+          <button id="save-cloth-btn" class="primary-btn">Добавить в гардероб</button>
+        </div>
+        <div id="wardrobe-list" class="clothes-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="tab-notes">
+      <span>📝</span>
+      <small>Заметки</small>
+    </button>
+    <button class="nav-btn" data-tab="tab-memories">
+      <span>📸</span>
+      <small>Моменты</small>
+    </button>
+    <button class="nav-btn" data-tab="tab-wardrobe">
+      <span>👗</span>
+      <small>Гардероб</small>
+    </button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
